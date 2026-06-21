@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Claudeへの連絡</title>
+<title>Usefullコマンド</title>
 <style>
   :root {
     --bg-primary: #1a1a1a;
@@ -85,6 +85,7 @@
   const FIXED_REPLY = 'ご連絡ありがとうございます。24時間以内に返送いたします。';
   const POLL_INTERVAL_MS = 30000;
   const BUBBLE_DURATION_MS = 4000;
+  const HISTORY_VERSION = 'usefull-command-20260621-clear-old-history';
 
   const messages = document.getElementById('messages');
   const input = document.getElementById('msg-input');
@@ -101,6 +102,15 @@
     return id;
   }
   const SENDER = getSenderId();
+
+  function clearOldHistoryOnce() {
+    try {
+      if (localStorage.getItem('butler_history_version') === HISTORY_VERSION) return;
+      localStorage.removeItem('butler_msgs');
+      localStorage.removeItem('butler_seen_replies');
+      localStorage.setItem('butler_history_version', HISTORY_VERSION);
+    } catch (e) {}
+  }
 
   function loadHistory() {
     try {
@@ -187,6 +197,7 @@
     } catch (e) {}
   }
 
+  clearOldHistoryOnce();
   loadHistory();
   btn.addEventListener('click', sendMessage);
   input.addEventListener('keydown', e => {
